@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: GPL-2.0-only
-# The driver reads private NVIDIA camera structures. Their layout is only known
-# for this release, Jetson Linux R39.2.1.
-KERNEL := 6.8.12-1021-tegra
+# Builds for the running kernel. The driver uses private NVIDIA camera
+# structures. They come from the installed headers, so a kernel update only
+# needs a new build. driver/include/nvidia/conftest.h describes the R39.2 series.
+KERNEL ?= $(shell uname -r)
 KDIR ?= /lib/modules/$(KERNEL)/build
 NV ?= /usr/src/nvidia/nvidia-public
 BUILD := $(CURDIR)/build
@@ -21,8 +22,9 @@ build/imx585-%.dtbo: build/%.dts
 
 module: build/modes.h
 	@test -r "$(NV)/Module.symvers" || { echo "Install nvidia-l4t-kernel-oot-headers"; exit 1; }
-	@test "$$(cat $(KDIR)/include/config/kernel.release)" = "$(KERNEL)" || \
-		{ echo "Only $(KERNEL) (Jetson Linux R39.2.1) is supported"; exit 1; }
+	@case "$$(cat $(KDIR)/include/config/kernel.release)" in 6.8.12-*-tegra) ;; \
+		*) echo "Needs Jetson Linux R39.2 and its kernel headers, see Supported versions in README.md"; \
+		exit 1 ;; esac
 	ln -sfn ../driver/nv_imx585.c $(BUILD)/nv_imx585.c
 	echo 'obj-m := nv_imx585.o' > $(BUILD)/Kbuild
 	$(MAKE) -C $(KDIR) M=$(BUILD) KBUILD_EXTRA_SYMBOLS=$(NV)/Module.symvers \
@@ -36,7 +38,8 @@ clean:
 .PHONY: install
 install:
 	@test -s build/nv_imx585.ko || { echo "Run make first, without sudo"; exit 1; }
-	@test "$$(uname -r)" = "$(KERNEL)"
+	@test "$$(modinfo -F vermagic build/nv_imx585.ko | cut -d' ' -f1)" = "$$(uname -r)" || \
+		{ echo "The module was built for another kernel. Run make clean and make"; exit 1; }
 	install -D -m644 build/nv_imx585.ko \
 		"$$(modinfo -n nv_imx585 2>/dev/null || echo /lib/modules/$(KERNEL)/updates/nv_imx585.ko)"
 	install -m644 $(OVERLAYS:%=build/imx585-%.dtbo) /boot/
