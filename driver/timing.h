@@ -22,6 +22,19 @@ static inline unsigned int frame_lines(unsigned int hmax, unsigned int min_vmax,
 	return pairs * 2;
 }
 
+/* Rows are sampled in pairs, so a periodic interference aliases into row
+ * stripes whose strength depends on the line period. Take the quiet period
+ * when the requested rate still fits, otherwise the shortest line. */
+static inline unsigned int line_period(unsigned int fast, unsigned int quiet,
+				       unsigned int min_vmax,
+				       unsigned int microfps)
+{
+	if (quiet > fast && (unsigned long long)quiet * min_vmax * microfps <=
+			    TIMEBASE * 1000000)
+		return quiet;
+	return fast;
+}
+
 static inline unsigned int shutter(unsigned int hmax, unsigned int vmax,
 				   unsigned int exposure_us)
 {

@@ -24,6 +24,10 @@ class Mode:
     mbps: int
     hmax: int
     lanes: int = 4
+    # Line period with the least row stripes, 0 where not measured. Chosen over
+    # 1, 10 and 30 ms exposure in both conversion gains, because the
+    # interference frequency moves with all of them. See NOISE.md.
+    quiet: int = 0
 
     @property
     def kind(self):
@@ -57,6 +61,7 @@ class Mode:
         assert self.bits in (10, 12) and self.mbps in LINK and self.vmax % 2 == 0
         line = round(self.pixel_clock * self.hmax / CLOCK)
         assert line >= self.width
+        assert self.quiet == 0 or self.hmax < self.quiet < 0x10000
         return dict(
             mclk_khz=24000, num_lanes=self.lanes, tegra_sinterface=port['sinterface'],
             phy_mode='DPHY', discontinuous_clk='no', dpcm_enable='false',
@@ -78,18 +83,18 @@ class Mode:
 MODES = [
     # The DM board returns payload CRC errors on every full-width frame
     # at 2079 / HMAX=366. Use the IMX585's 2376 setting for wide RAW10.
-    Mode(3840, 2160, 10, 2376, 366),
-    Mode(*FULL, 10, 2376, 366),
-    Mode(*FULL, 12, 1782, 550),
+    Mode(3840, 2160, 10, 2376, 366, quiet=468),
+    Mode(*FULL, 10, 2376, 366, quiet=468),
+    Mode(*FULL, 12, 1782, 550, quiet=680),
     Mode(*BIN, 12, 1440, 550),
     Mode(1920, 1080, 10, 2079, 366),
     Mode(1280, 720, 10, 2079, 366),
     Mode(640, 480, 10, 2079, 366),
     Mode(320, 240, 10, 2079, 366),
-    Mode(*FULL, 10, 1440, 550),
+    Mode(*FULL, 10, 1440, 550, quiet=672),
     Mode(*FULL, 12, 1440, 660),
-    Mode(3840, 2160, 10, 1440, 550),
-    Mode(3840, 2160, 12, 1782, 550),
+    Mode(3840, 2160, 10, 1440, 550, quiet=672),
+    Mode(3840, 2160, 12, 1782, 550, quiet=680),
     Mode(1920, 1080, 10, 1440, 550),
     Mode(*FULL, 10, 720, 1100),
 ]
@@ -131,6 +136,9 @@ def table(modes, suffix):
     tag = hex(zlib.crc32(''.join(device_tree(modes, 'cis1') + cfg).encode()))
     header = [f'#define IMX585_MODE_SET{suffix.upper()} {tag}U',
               f'static const struct mode modes{suffix}[] = {{', *cfg, '};',
+              # Driver-only table. The tag leaves it out, the DT does not depend on it.
+              f'static const u16 quiet_hmax{suffix}[] = {{ '
+              f'{", ".join(str(m.quiet) for m in modes)} }};',
               f'static const struct camera_common_frmfmt formats{suffix}[] = {{', *formats, '};']
     return header, metadata, tag
 

@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-only
+from dataclasses import replace
 import importlib.util
 import json
 import re
@@ -6,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.modes import CLOCK, MODES, MODES_2LANE, generate
+from tools.modes import CLOCK, MODES, MODES_2LANE, device_tree, generate, table
 
 spec = importlib.util.spec_from_file_location(
     'install_dm', Path(__file__).resolve().parents[1] / 'tools/install-dm.py')
@@ -42,6 +43,12 @@ class ModeTest(unittest.TestCase):
                 dt_mode = dts.split(f'mode{i} {{')[1].split('};')[0]
                 self.assertIn(f'max_framerate = "{info["rate"]}"', dt_mode)
                 self.assertIn(f'active_w = "{info["width"]}"', dt_mode)
+
+    def test_quiet_table_does_not_change_dt_tag(self):
+        header, _, tag = table(MODES, '')
+        self.assertEqual(tag, table([replace(m, quiet=0) for m in MODES], '')[2])
+        self.assertIn('468, 468, 680', '\n'.join(header))
+        self.assertNotIn('quiet', '\n'.join(device_tree(MODES, 'cis1')))
 
     def test_lane_tables_share_mode_ids(self):
         for a, b in zip(MODES[:8], MODES_2LANE[:8]):

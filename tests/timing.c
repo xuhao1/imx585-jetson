@@ -13,6 +13,12 @@ int main(void)
 	assert(frame_lines(366, 310, 654415653) == 310);
 	assert(frame_lines(366, 310, 1) == 0xffffe);
 	assert(frame_lines(550, 2250, 0) == 0);
+	/* Quiet line only while the requested rate still fits. */
+	assert(line_period(366, 468, 2250, 30000000) == 468);
+	assert(line_period(366, 468, 2250, 70512820) == 468);
+	assert(line_period(366, 468, 2250, 70512821) == 366);
+	assert(line_period(366, 468, 2250, 90163934) == 366);
+	assert(line_period(550, 0, 2250, 30000000) == 550);
 	assert(shutter(550, 2250, 10000) == 900);
 	assert(shutter(550, 2250, 999000) == 8);
 	assert(shutter(550, 2250, 0) == 2248);

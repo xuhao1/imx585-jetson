@@ -31,12 +31,14 @@ struct variant {
 	u32 lanes, tag;
 	const struct mode *modes;
 	const struct camera_common_frmfmt *formats;
+	const u16 *quiet;
 	unsigned int count;
 };
 
 static const struct variant variants[] = {
-	{ 4, IMX585_MODE_SET, modes, formats, ARRAY_SIZE(modes) },
-	{ 2, IMX585_MODE_SET_2LANE, modes_2lane, formats_2lane, ARRAY_SIZE(modes_2lane) },
+	{ 4, IMX585_MODE_SET, modes, formats, quiet_hmax, ARRAY_SIZE(modes) },
+	{ 2, IMX585_MODE_SET_2LANE, modes_2lane, formats_2lane, quiet_hmax_2lane,
+	  ARRAY_SIZE(modes_2lane) },
 };
 
 #define WINMODE 0x3018
@@ -56,7 +58,7 @@ struct imx585 {
 	const struct variant *variant;
 	struct camera_common_sensor_ops sensor_ops;
 	const struct mode *active;
-	u32 vmax, exposure, gain;
+	u32 hmax, vmax, exposure, gain;
 	bool held, streaming;
 	/* Conversion gain and the write that follows one frame later */
 	bool hcg, hcg_pending;
@@ -67,6 +69,10 @@ struct imx585 {
 static bool auto_hcg = true;
 module_param(auto_hcg, bool, 0644);
 MODULE_PARM_DESC(auto_hcg, "Use compensated high conversion gain from 25.5 dB in SDR");
+
+static bool quiet_line = true;
+module_param(quiet_line, bool, 0644);
+MODULE_PARM_DESC(quiet_line, "Use the line period with the least row stripes when the frame rate allows");
 
 static unsigned int pattern;
 module_param(pattern, uint, 0644);
@@ -138,7 +144,7 @@ static bool wants_hcg(const struct imx585 *p)
  * Write the gain now and FDG_SEL0 one frame after the gain was released. */
 static void arm_hcg(struct imx585 *p)
 {
-	p->hcg_due = ktime_add_ns(ktime_get(), div_u64((u64)p->active->hmax * p->vmax *
+	p->hcg_due = ktime_add_ns(ktime_get(), div_u64((u64)p->hmax * p->vmax *
 						       NSEC_PER_SEC, TIMEBASE));
 	queue_work(system_highpri_wq, &p->hcg_work);
 }
@@ -218,16 +224,26 @@ static int set_gain(struct tegracam_device *tc, s64 gain)
 	return ret;
 }
 
+static u32 pick_hmax(const struct imx585 *p, const struct mode *m, u32 microfps)
+{
+	u32 quiet = p->variant->quiet[m - p->variant->modes];
+
+	return line_period(m->hmax, READ_ONCE(quiet_line) ? quiet : 0,
+			   m->min_vmax, microfps);
+}
+
 /* The shutter is relative to the frame end. Commit both in the same
  * frame even when the application does not issue a group hold. */
-static int apply_timing(struct imx585 *p, u32 vmax, u32 exposure)
+static int apply_timing(struct imx585 *p, u32 hmax, u32 vmax, u32 exposure)
 {
 	int ret = 0, release;
 	bool own = !p->held;
-	u32 shr = shutter(p->active->hmax, vmax, exposure);
+	u32 shr = shutter(hmax, vmax, exposure);
 
 	if (own)
 		put(p, IMX585_REG_REGHOLD, 1, 1, &ret);
+	if (p->hmax != hmax)
+		put(p, IMX585_REG_HMAX_LSB, hmax, 2, &ret);
 	if (p->vmax != vmax)
 		put(p, IMX585_REG_VMAX_LSB, vmax, 3, &ret);
 	put(p, IMX585_REG_SHR_LSB, shr, 3, &ret);
@@ -237,6 +253,7 @@ static int apply_timing(struct imx585 *p, u32 vmax, u32 exposure)
 			ret = release;
 	}
 	if (!ret) {
+		p->hmax = hmax;
 		p->vmax = vmax;
 		p->exposure = exposure;
 	}
@@ -247,16 +264,19 @@ static int set_rate(struct tegracam_device *tc, s64 microfps)
 {
 	struct imx585 *p = tc->priv;
 	const struct mode *m;
+	u32 hmax;
 	int ret = 0;
 
 	mutex_lock(&p->lock);
 	m = p->active;
 	if (m) {
-		if (microfps < 1000000 || microfps > m->max_rate)
+		if (microfps < 1000000 || microfps > m->max_rate) {
 			ret = -ERANGE;
-		else
-			ret = apply_timing(p, frame_lines(m->hmax, m->min_vmax,
-							  microfps), p->exposure);
+		} else {
+			hmax = pick_hmax(p, m, microfps);
+			ret = apply_timing(p, hmax, frame_lines(hmax, m->min_vmax, microfps),
+					   p->exposure);
+		}
 	}
 	mutex_unlock(&p->lock);
 	return ret;
@@ -269,7 +289,7 @@ static int set_exposure(struct tegracam_device *tc, s64 us)
 
 	mutex_lock(&p->lock);
 	if (p->active)
-		ret = apply_timing(p, p->vmax, clamp_t(s64, us, 1, 999000));
+		ret = apply_timing(p, p->hmax, p->vmax, clamp_t(s64, us, 1, 999000));
 	mutex_unlock(&p->lock);
 	return ret;
 }
@@ -360,6 +380,7 @@ static int program_mode(struct imx585 *p, const struct mode *m)
 	struct camera_common_data *s = p->tc.s_data;
 	const struct reg_8 *adc;
 	bool crop = m->left || m->top;
+	u32 hmax = pick_hmax(p, m, 30000000);
 	int ret;
 
 	adc = m->bin ? imx585_mode_1928x1090_12bit :
@@ -395,8 +416,9 @@ static int program_mode(struct imx585 *p, const struct mode *m)
 	if (ret)
 		return ret;
 	p->active = m;
+	p->hmax = m->hmax;
 	p->vmax = 0;
-	ret = apply_timing(p, frame_lines(m->hmax, m->min_vmax, 30000000), 5000);
+	ret = apply_timing(p, hmax, frame_lines(hmax, m->min_vmax, 30000000), 5000);
 	if (ret)
 		p->active = NULL;
 	return ret;
@@ -450,7 +472,8 @@ static int start(struct tegracam_device *tc)
 		goto out;
 	}
 	check(p, IMX585_REG_VMAX_LSB, p->vmax, 3, &ret);
-	check(p, IMX585_REG_SHR_LSB, shutter(p->active->hmax, p->vmax, p->exposure), 3, &ret);
+	check(p, IMX585_REG_HMAX_LSB, p->hmax, 2, &ret);
+	check(p, IMX585_REG_SHR_LSB, shutter(p->hmax, p->vmax, p->exposure), 3, &ret);
 	put(p, IMX585_REG_BLKLEVEL_LSB, pat ? 0 : 50, 2, &ret);
 	put(p, IMX585_REG_TPG_PATSEL, patterns[pat], 1, &ret);
 	put(p, IMX585_REG_TPG_EN_DUOUT, !!pat, 1, &ret);
