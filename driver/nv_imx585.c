@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-only
-/* Sony IMX585 for Jetson, V4L2 and Argus through tegracam. Jetson Linux R39.2.1
+/* Sony IMX585 for Jetson, V4L2 and Argus through tegracam. Jetson Linux R39.2
  * Copyright (c) 2026 Hao Xu */
 #include <linux/clk.h>
 #include <linux/delay.h>

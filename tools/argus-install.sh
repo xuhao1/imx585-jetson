@@ -11,7 +11,7 @@ if [[ ${1-} == rollback ]]; then
         rm -f "$dropin" /run/imx585-argus.env
     fi
 else
-    grep -q 'R39 .*REVISION: 2.1,' /etc/nv_tegra_release
+    grep -q 'R39 .*REVISION: 2\.' /etc/nv_tegra_release
     test -d /proc/device-tree/bus@0/cam_i2cmux/i2c@1/imx585@1a
     if [[ -e "$dropin" ]]; then
         grep -q '^# imx585-csi1 managed$' "$dropin"

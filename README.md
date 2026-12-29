@@ -21,17 +21,29 @@ Sony IMX585 (STARVIS 2, 4K) camera driver for NVIDIA Jetson Orin, with V4L2 RAW 
 
 | Requirement | Value |
 |---|---|
-| Software | **JetPack 7.2.1 / Jetson Linux R39.2.1 only**, kernel `6.8.12-1021-tegra` |
+| Software | JetPack 7.2.x / Jetson Linux R39.2.x, see below |
 | Camera | IMX585 module with a 22-pin MIPI connector, I²C address 0x1a |
 | Module clock | 24 MHz. The tested module (Wanshi IMX585 V2.0) takes it from the carrier. One with its own 24 MHz oscillator should work but is untested |
 
-The driver reads private structures of NVIDIA's camera framework. Their layout changes between releases, so the Makefile refuses other kernels.
+### Supported versions
+
+| JetPack | Jetson Linux | Kernel | State |
+|---|---|---|---|
+| 7.2.1 | R39.2.1 | 6.8.12-1021-tegra | **Tested on hardware.** Recommended |
+| 7.2.2 | R39.2.2 | 6.8.12-1029-tegra | Builds from the same source. Not run on hardware yet |
+| 7.2 | R39.2.0 | 6.8.12-1021-tegra | Builds from the same source. Not run on hardware yet |
+| 6.x | R36.4.7, R36.5.2 | 5.15 | Does not build. The kernel's I²C driver interface differs |
+| Others | | | Not tried |
+
+The module belongs to the kernel it was built for. After a kernel update, build and install it again.
 
 ## Installation
 
 You need a terminal on the Jetson and a way to pick a boot entry (monitor and keyboard, or the serial console) in case something goes wrong.
 
-### 1. Check the release
+### 1. Flash a supported version
+
+Flash JetPack 7.2.1 with NVIDIA's ISO image or SDK Manager. JetPack 7.2.2 has no image of its own. NVIDIA's way there is to flash 7.2.1 and run `sudo apt update && sudo apt dist-upgrade`. Then check:
 
 ```bash
 cat /etc/nv_tegra_release   # R39 (release), REVISION: 2.1
@@ -40,22 +52,16 @@ uname -r                    # 6.8.12-1021-tegra
 
 ### 2. Install the packages
 
-**Keep the version in the second command.** NVIDIA's repository already offers newer releases, and without it apt upgrades the whole system to one this driver does not support.
-
 ```bash
 sudo apt update
 sudo apt install git build-essential device-tree-compiler v4l-utils i2c-tools \
   python3-numpy python3-opencv
-V=$(dpkg-query -W -f='${Version}' nvidia-l4t-core)    # 39.2.1-...
+V=$(dpkg-query -W -f='${Version}' nvidia-l4t-core)    # the release you flashed
 sudo apt install nvidia-l4t-kernel-headers=6.8.12-tegra-$V \
   nvidia-l4t-kernel-oot-headers=6.8.12-tegra-$V nvidia-l4t-camera=$V nvidia-l4t-gstreamer=$V
 ```
 
-`sudo apt upgrade` has the same effect. To stay on this release, hold the packages:
-
-```bash
-sudo apt-mark hold $(dpkg-query -W -f='${Package}\n' 'nvidia-l4t-*')
-```
+`$V` keeps the headers on the version of your system. Without it, apt takes the newest release and pulls the rest of the system along.
 
 ### 3. Build
 
@@ -142,7 +148,7 @@ bash tools/argus-prepare.sh
 sudo bash tools/argus-install.sh
 ```
 
-The first script downloads NVIDIA's IQ migration tool and a FRAMOS reference tuning for the IMX585. Both have their own licence terms and are not part of this repository. Run it again after changing between four and two lanes, because the two have different frame rates. Then:
+The first script downloads NVIDIA's IQ migration tool and a FRAMOS reference tuning for the IMX585. Both have their own licence terms and are not part of this repository. The tool is made for R39.2.1 and has not been tried on other releases. Run it again after changing between four and two lanes, because the two have different frame rates. Then:
 
 ```bash
 gst-launch-1.0 -e nvarguscamerasrc sensor-id=0 sensor-mode=0 num-buffers=300 ! \
@@ -208,7 +214,8 @@ Module parameter `auto_hcg` (default on) uses high conversion gain from 25.5 dB.
 | `corr_err: discarding frame` or Argus stops with `INVALID_SETTINGS` | CRC errors on the camera link. Shorten or reseat the cable. **2.4 GHz Wi-Fi next to the cable causes this too.** Use 5 GHz, and with an RTL8822CE card run `tools/wifi-roam.sh install`, because its driver scans 2.4 GHz every 45 s even then ([details, Chinese](docs/wifi.md)) |
 | Argus says `No cameras available` | The tuning file for this lane count is missing, see step 7 |
 | Horizontal stripes in the dark | On the tested module an interference of about 250 kHz enters the analogue side, most likely from its power supply. `tests/ripple.py` measures it ([details, Chinese](docs/noise.md)) |
-| Build stops with `Only 6.8.12-1021-tegra is supported` | Your Jetson runs another release. Install R39.2.1 |
+| Build stops with `Needs Jetson Linux R39.2` | Another release, or the kernel headers are missing. See [Supported versions](#supported-versions) and step 2 |
+| The camera is gone after a system update | The kernel changed. Run `make clean`, `make -j4` and the install step again |
 
 ## Porting to AGX Orin or another carrier
 

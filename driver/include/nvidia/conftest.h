@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0-only */
-/* ABI of NVIDIA nvidia-public / R39.2.1 on 6.8.12-1021-tegra.
+/* ABI of NVIDIA nvidia-public on Jetson Linux R39.2, 6.8.12-*-tegra.
  * The PMC member changes camera_common_data offsets. */
 #pragma once
 #define NV_TEGRA_PMC_IO_PAD_POWER_ENABLE_PRESENT 1

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: GPL-2.0-only
-"""Install the driver on a DAMIAO DM-ORIN NX V2.X carrier with R39.2.1.
+"""Install the driver on a DAMIAO DM-ORIN NX V2.X carrier with R39.2.
 
 This carrier has its own device tree, so Jetson-IO does not know it. Other
 boards use `make install`, see README.md.
@@ -30,7 +30,7 @@ CIS = {0: (36, 62, 1), 1: (37, 160, 2)}
 LAYOUTS = {'csi1': ('imx585-cam1-4lane.dtbo', OVERLAY, [(1, 4)]),
            'csi1-2lane': ('imx585-cam1-2lane.dtbo', BOOT / 'imx585-dm-csi1-2lane.dtbo', [(1, 2)]),
            'dual': ('imx585-dual.dtbo', BOOT / 'imx585-dm-dual.dtbo', [(0, 2), (1, 2)])}
-KERNEL = '6.8.12-1021-tegra'
+KERNEL = os.uname().release
 MODULE = Path('/lib/modules') / KERNEL / 'updates/dm-orin/nv_imx585.ko'
 
 
@@ -69,7 +69,7 @@ def validate(layout):
     source, _, cameras = LAYOUTS[layout]
     dt = build / source
     require(subprocess.check_output(['modinfo', '-F', 'vermagic', ko], text=True)
-            .split()[0] == KERNEL, 'Wrong kernel module')
+            .split()[0] == KERNEL, 'The module was built for another kernel, run make clean and make')
     with tempfile.TemporaryDirectory() as tmp:
         merged = Path(tmp) / 'merged.dtb'
         subprocess.run(['fdtoverlay', '-i', BASE, '-o', merged, dt], check=True)
@@ -96,7 +96,7 @@ def main():
     ap.add_argument('--layout', choices=LAYOUTS, default='csi1')
     args = ap.parse_args()
     action, overlay = args.action, LAYOUTS[args.layout][1]
-    require(os.uname().release == KERNEL, 'Kernel mismatch')
+    require(re.fullmatch(r'6\.8\.12-\d+-tegra', KERNEL), 'Needs Jetson Linux R39.2')
     original = (ORIGINAL if ORIGINAL.exists() else CONF).read_text()
     new = menu(original, overlay)
     known = [original, *(menu(original, o) for _, o, _ in LAYOUTS.values())]

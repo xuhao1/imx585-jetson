@@ -21,17 +21,29 @@ NVIDIA Jetson Orin 的索尼 IMX585（STARVIS 2，4K）相机驱动，支持 V4L
 
 | 要求 | 内容 |
 |---|---|
-| 软件 | **仅支持 JetPack 7.2.1 / Jetson Linux R39.2.1**，内核 `6.8.12-1021-tegra` |
+| 软件 | JetPack 7.2.x / Jetson Linux R39.2.x，见下表 |
 | 相机 | 22 针 MIPI 接口的 IMX585 模组，I²C 地址 0x1a |
 | 模组时钟 | 24 MHz。实测模组（万视 IMX585 V2.0）由载板供给。自带 24 MHz 晶振的模组应该可用，未实测 |
 
-驱动要读取 NVIDIA 相机框架的私有结构体，不同版本的布局不一样，所以 Makefile 会拒绝其他内核。
+### 支持的版本
+
+| JetPack | Jetson Linux | 内核 | 状态 |
+|---|---|---|---|
+| 7.2.1 | R39.2.1 | 6.8.12-1021-tegra | **已实测**，推荐 |
+| 7.2.2 | R39.2.2 | 6.8.12-1029-tegra | 同一份源码可编译，尚未上实机 |
+| 7.2 | R39.2.0 | 6.8.12-1021-tegra | 同一份源码可编译，尚未上实机 |
+| 6.x | R36.4.7、R36.5.2 | 5.15 | 无法编译，内核的 I²C 驱动接口不同 |
+| 其他 | | | 没有试过 |
+
+模块只能用于编译时对应的内核。内核更新后需要重新编译并安装。
 
 ## 安装
 
 请准备好 Jetson 的终端，以及能选择启动项的方式（显示器加键盘，或串口），以防出错。
 
-### 1. 核对系统版本
+### 1. 刷入支持的版本
+
+用 NVIDIA 的 ISO 镜像或 SDK Manager 刷入 JetPack 7.2.1。JetPack 7.2.2 没有单独的镜像，NVIDIA 的做法是先刷 7.2.1，再运行 `sudo apt update && sudo apt dist-upgrade`。然后核对：
 
 ```bash
 cat /etc/nv_tegra_release   # R39 (release), REVISION: 2.1
@@ -40,22 +52,16 @@ uname -r                    # 6.8.12-1021-tegra
 
 ### 2. 安装依赖
 
-**第二条命令里的版本号不能省。** NVIDIA 软件源里已有更新的版本，不写版本号时，apt 会把整个系统升级到本驱动不支持的版本。
-
 ```bash
 sudo apt update
 sudo apt install git build-essential device-tree-compiler v4l-utils i2c-tools \
   python3-numpy python3-opencv
-V=$(dpkg-query -W -f='${Version}' nvidia-l4t-core)    # 39.2.1-...
+V=$(dpkg-query -W -f='${Version}' nvidia-l4t-core)    # 当前刷入的版本
 sudo apt install nvidia-l4t-kernel-headers=6.8.12-tegra-$V \
   nvidia-l4t-kernel-oot-headers=6.8.12-tegra-$V nvidia-l4t-camera=$V nvidia-l4t-gstreamer=$V
 ```
 
-`sudo apt upgrade` 也会造成同样的结果。要停留在当前版本，可以锁定这些包：
-
-```bash
-sudo apt-mark hold $(dpkg-query -W -f='${Package}\n' 'nvidia-l4t-*')
-```
+`$V` 让头文件与当前系统版本一致。不写时，apt 会取最新版本，并连带升级整个系统。
 
 ### 3. 编译
 
@@ -142,7 +148,7 @@ bash tools/argus-prepare.sh
 sudo bash tools/argus-install.sh
 ```
 
-第一个脚本会下载 NVIDIA 的 IQ 迁移工具和 FRAMOS 的 IMX585 参考调校。两者各有许可条款，不包含在本仓库中。四通道和两通道的帧率不同，切换后需要重新运行。然后：
+第一个脚本会下载 NVIDIA 的 IQ 迁移工具和 FRAMOS 的 IMX585 参考调校。两者各有许可条款，不包含在本仓库中。该工具针对 R39.2.1，其他版本没有试过。四通道和两通道的帧率不同，切换后需要重新运行。然后：
 
 ```bash
 gst-launch-1.0 -e nvarguscamerasrc sensor-id=0 sensor-mode=0 num-buffers=300 ! \
@@ -208,7 +214,8 @@ v4l2-ctl -d /dev/video0 -c frame_rate=90000000,exposure=10000,gain=120 \
 | `corr_err: discarding frame`，或 Argus 报 `INVALID_SETTINGS` 停流 | 相机链路 CRC 错误。缩短或重插排线。**排线旁的 2.4 GHz Wi-Fi 也会造成**，请用 5 GHz。RTL8822CE 网卡还要运行 `tools/wifi-roam.sh install`，它的驱动连着 5 GHz 时也会每 45 秒扫描 2.4 GHz（[详情](docs/wifi.md)） |
 | Argus 提示 `No cameras available` | 缺少当前通道数的调校文件，见第 7 步 |
 | 暗处有横纹 | 实测模组的模拟侧混入约 250 kHz 干扰，供电嫌疑最大。用 `tests/ripple.py` 测量（[详情](docs/noise.md)） |
-| 编译提示 `Only 6.8.12-1021-tegra is supported` | 系统版本不同，请安装 R39.2.1 |
+| 编译提示 `Needs Jetson Linux R39.2` | 系统版本不同，或缺少内核头文件，见[支持的版本](#支持的版本)和第 2 步 |
+| 系统更新后相机消失 | 内核变了，重新执行 `make clean`、`make -j4` 和安装步骤 |
 
 ## 移植到 AGX Orin 或其他载板
 

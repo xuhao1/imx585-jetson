@@ -4,9 +4,11 @@
 # uses cached) pinned reference inputs. No system NVIDIA library is replaced.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-test "$(uname -r)" = 6.8.12-1021-tegra
 test -e /proc/device-tree/bus@0/cam_i2cmux/i2c@1/imx585@1a
-grep -q 'R39 .*REVISION: 2.1,' /etc/nv_tegra_release
+grep -q 'R39 .*REVISION: 2\.' /etc/nv_tegra_release
+if ! grep -q 'REVISION: 2\.1,' /etc/nv_tegra_release; then
+    echo 'NVIDIA made this tuning tool for R39.2.1. It is untested on your release.' >&2
+fi
 if sudo fuser /dev/video0 /dev/v4l-subdev* 2>/dev/null; then
     echo 'Camera is busy' >&2
     exit 1
