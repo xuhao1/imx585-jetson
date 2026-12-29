@@ -1,0 +1,211 @@
+// SPDX-License-Identifier: GPL-2.0-only
+/dts-v1/;
+/plugin/;
+
+// Two modules. CIS0 only has two lanes, so CIS1 uses two as well. Both eyes then
+// share the line timing and the ISP tuning. CIS0 follows the board's
+// working IMX477 overlay, it has not run with an IMX585 yet.
+/ {
+    overlay-name = "IMX585 CAM0 + CAM1 2-lane";
+    jetson-header-name = "Jetson 22pin CSI Connector";
+    compatible = "nvidia,p3768-0000+p3767-0000",
+                 "nvidia,p3768-0000+p3767-0001",
+                 "nvidia,p3768-0000+p3767-0003",
+                 "nvidia,p3768-0000+p3767-0004",
+                 "nvidia,p3768-0000+p3767-0005",
+                 "nvidia,p3768-0000+p3767-0000-super",
+                 "nvidia,p3768-0000+p3767-0001-super",
+                 "nvidia,p3768-0000+p3767-0003-super",
+                 "nvidia,p3768-0000+p3767-0004-super",
+                 "nvidia,p3768-0000+p3767-0005-super";
+
+    fragment@0 {
+        target-path = "/";
+        __overlay__ {
+            tegra-capture-vi {
+                num-channels = <2>;
+                ports {
+                    #address-cells = <1>;
+                    #size-cells = <0>;
+                    port@0 {
+                        reg = <0>;
+                        vi_cis0: endpoint {
+                            port-index = <1>;
+                            bus-width = <2>;
+                            remote-endpoint = <&csi_out_cis0>;
+                        };
+                    };
+                    port@1 {
+                        reg = <1>;
+                        vi_cis1: endpoint {
+                            port-index = <2>;
+                            bus-width = <2>;
+                            remote-endpoint = <&csi_out_cis1>;
+                        };
+                    };
+                };
+            };
+            tegra-camera-platform {
+                compatible = "nvidia, tegra-camera-platform";
+                num_csi_lanes = <4>;
+                max_lane_speed = <2500000>;
+                min_bits_per_pixel = <10>;
+                vi_peak_byte_per_pixel = <2>;
+                vi_bw_margin_pct = <25>;
+                max_pixel_rate = <1000000>;
+                isp_peak_byte_per_pixel = <5>;
+                isp_bw_margin_pct = <25>;
+                modules {
+                    module0 {
+                        badge = "wanshi_front_IMX585";
+                        position = "front";
+                        orientation = "0";
+                        drivernode0 {
+                            pcl_id = "v4l2_sensor";
+                            sysfs-device-tree = "/sys/firmware/devicetree/base/bus@0/cam_i2cmux/i2c@0/imx585@1a";
+                        };
+                    };
+                    module1 {
+                        badge = "wanshi_rear_IMX585";
+                        position = "rear";
+                        orientation = "1";
+                        drivernode0 {
+                            pcl_id = "v4l2_sensor";
+                            sysfs-device-tree = "/sys/firmware/devicetree/base/bus@0/cam_i2cmux/i2c@1/imx585@1a";
+                        };
+                    };
+                };
+            };
+            bus@0 {
+                host1x@13e00000 {
+                    nvcsi@15a00000 {
+                        num-channels = <2>;
+                        #address-cells = <1>;
+                        #size-cells = <0>;
+                        channel@0 {
+                            reg = <0>;
+                            ports {
+                                #address-cells = <1>;
+                                #size-cells = <0>;
+                                port@0 {
+                                    reg = <0>;
+                                    csi_in_cis0: endpoint {
+                                        port-index = <1>;
+                                        bus-width = <2>;
+                                        remote-endpoint = <&sensor_cis0>;
+                                    };
+                                };
+                                port@1 {
+                                    reg = <1>;
+                                    csi_out_cis0: endpoint {
+                                        remote-endpoint = <&vi_cis0>;
+                                    };
+                                };
+                            };
+                        };
+                        channel@1 {
+                            reg = <1>;
+                            ports {
+                                #address-cells = <1>;
+                                #size-cells = <0>;
+                                port@0 {
+                                    reg = <0>;
+                                    csi_in_cis1: endpoint {
+                                        port-index = <2>;
+                                        bus-width = <2>;
+                                        remote-endpoint = <&sensor_cis1>;
+                                    };
+                                };
+                                port@1 {
+                                    reg = <1>;
+                                    csi_out_cis1: endpoint {
+                                        remote-endpoint = <&vi_cis1>;
+                                    };
+                                };
+                            };
+                        };
+                    };
+                };
+                cam_i2cmux {
+                    compatible = "i2c-mux-gpio";
+                    #address-cells = <1>;
+                    #size-cells = <0>;
+                    // Tegra234 DT GPIO specifiers, not Linux line offsets.
+                    mux-gpios = <&gpio_aon 19 0>; // CC.03
+                    i2c-parent = <&cam_i2c>;
+                    status = "okay";
+                    i2c@0 {
+                        reg = <0>;
+                        #address-cells = <1>;
+                        #size-cells = <0>;
+                        status = "okay";
+                        imx585@1a {
+                            compatible = "wanshi,imx585";
+                            reg = <0x1a>;
+                            reset-gpios = <&gpio 62 1>; // PH.06, PDN_L
+                            clocks = <&bpmp 36>; // TEGRA234_CLK_EXTPERIPH1
+                            clock-names = "extperiph1";
+                            mclk = "extperiph1";
+                            clock-frequency = <24000000>;
+                            devnode = "video0";
+                            physical_w = "11.182";
+                            physical_h = "6.322";
+                            sensor_model = "imx585";
+                            use_sensor_mode_id = "true";
+                            use_decibel_gain = "true";
+                            soar,mode-set = <@MODE_SET@>;
+@MODES_CIS0@
+                            ports {
+                                #address-cells = <1>;
+                                #size-cells = <0>;
+                                port@0 {
+                                    reg = <0>;
+                                    sensor_cis0: endpoint {
+                                        port-index = <1>;
+                                        bus-width = <2>;
+                                        remote-endpoint = <&csi_in_cis0>;
+                                    };
+                                };
+                            };
+                        };
+                    };
+                    i2c@1 {
+                        reg = <1>;
+                        #address-cells = <1>;
+                        #size-cells = <0>;
+                        status = "okay";
+                        imx585@1a {
+                            compatible = "wanshi,imx585";
+                            reg = <0x1a>;
+                            reset-gpios = <&gpio 160 1>; // AC.00, PDN_L
+                            clocks = <&bpmp 37>; // TEGRA234_CLK_EXTPERIPH2
+                            clock-names = "extperiph2";
+                            mclk = "extperiph2";
+                            clock-frequency = <24000000>;
+                            devnode = "video1";
+                            physical_w = "11.182";
+                            physical_h = "6.322";
+                            sensor_model = "imx585";
+                            use_sensor_mode_id = "true";
+                            use_decibel_gain = "true";
+                            soar,mode-set = <@MODE_SET@>;
+@MODES_CIS1@
+                            ports {
+                                #address-cells = <1>;
+                                #size-cells = <0>;
+                                port@0 {
+                                    reg = <0>;
+                                    sensor_cis1: endpoint {
+                                        port-index = <2>;
+                                        bus-width = <2>;
+                                        remote-endpoint = <&csi_in_cis1>;
+                                    };
+                                };
+                            };
+                        };
+                    };
+                };
+            };
+        };
+    };
+};

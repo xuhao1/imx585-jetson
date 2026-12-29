@@ -1,0 +1,74 @@
+[
+  {
+    "mode": 0,
+    "exposure": 10000,
+    "gain": 279,
+    "hcg": 0,
+    "stripe_dn": [
+      10.635,
+      11.215,
+      11.085
+    ],
+    "bad_buffers": 0
+  },
+  {
+    "mode": 0,
+    "exposure": 10000,
+    "gain": 279,
+    "hcg": 1,
+    "stripe_dn": [
+      1.591,
+      1.508,
+      1.51
+    ],
+    "bad_buffers": 0
+  },
+  {
+    "mode": 8,
+    "exposure": 10000,
+    "gain": 279,
+    "hcg": 0,
+    "stripe_dn": [
+      11.971,
+      12.805,
+      12.734
+    ],
+    "bad_buffers": 0
+  },
+  {
+    "mode": 8,
+    "exposure": 10000,
+    "gain": 279,
+    "hcg": 1,
+    "stripe_dn": [
+      1.007,
+      1.044,
+      1.014
+    ],
+    "bad_buffers": 0
+  },
+  {
+    "mode": 11,
+    "exposure": 10000,
+    "gain": 279,
+    "hcg": 0,
+    "stripe_dn": [
+      10.871,
+      10.757,
+      10.638
+    ],
+    "bad_buffers": 0
+  },
+  {
+    "mode": 11,
+    "exposure": 10000,
+    "gain": 279,
+    "hcg": 1,
+    "stripe_dn": [
+      1.115,
+      1.069,
+      1.068
+    ],
+    "bad_buffers": 3
+  }
+]

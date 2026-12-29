@@ -1,0 +1,11 @@
+2026-12-30T00:32:09,892743231+08:00
+	channel 149 (5745 MHz), width: 80 MHz, center1: 5775 MHz
+	txpower 6.00 dBm
+	freq: 5745.0
+	signal: -54 dBm
+	rx bitrate: 702.0 MBit/s VHT-MCS 8 80MHz VHT-NSS 2
+	tx bitrate: 351.0 MBit/s VHT-MCS 4 80MHz VHT-NSS 2
+rx_bytes 29452977
+tx_bytes 1388029727
+rx_packets 41
+tx_packets 70

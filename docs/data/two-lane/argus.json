@@ -1,0 +1,50 @@
+[
+  {
+    "mode": 3,
+    "fast": false,
+    "requested_fps": 60,
+    "count": 912,
+    "expected": 912,
+    "pts_fps": 60.005,
+    "downstream_fps": 59.9926,
+    "gaps": 0,
+    "steady_gaps": 0,
+    "corrupted": 0,
+    "max_ms": 20.261835,
+    "median_ms": 16.662974,
+    "error": "",
+    "passed": true
+  },
+  {
+    "mode": 0,
+    "fast": false,
+    "requested_fps": 45,
+    "count": 687,
+    "expected": 687,
+    "pts_fps": 45.003,
+    "downstream_fps": 44.9941,
+    "gaps": 0,
+    "steady_gaps": 0,
+    "corrupted": 0,
+    "max_ms": 26.438422,
+    "median_ms": 22.224280999999998,
+    "error": "",
+    "passed": true
+  },
+  {
+    "mode": 0,
+    "fast": false,
+    "requested_fps": 30,
+    "count": 462,
+    "expected": 462,
+    "pts_fps": 30.0137,
+    "downstream_fps": 29.9867,
+    "gaps": 0,
+    "steady_gaps": 0,
+    "corrupted": 0,
+    "max_ms": 37.168788,
+    "median_ms": 33.330996,
+    "error": "",
+    "passed": true
+  }
+]

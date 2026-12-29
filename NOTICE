@@ -1,0 +1,23 @@
+GPL-2.0-only. See LICENSE.
+
+driver/imx585_tables.h adapts the initialization and SDR mode tables from
+https://github.com/Kurokesu/imx585-jetson-driver/blob/83bec0079e211f591b4d28940d4bf44b43c29172/imx585_mode_tbls.h
+Copyright (c) 2016-2023 NVIDIA CORPORATION & AFFILIATES.
+Copyright (c) 2026 UAB Kurokesu.
+Changes, 2026-12-29
+  Move timing out of tables, use external clock, adjust ADC settings.
+
+Additional technical references
+  NVIDIA Jetson Linux 39.2.1 public camera framework and installed headers
+  https://github.com/framosimaging/framos-jetson-drivers/tree/ddc4744bbfc98ec7bf9470a5f9f5746ad892b30b/source/nvidia-oot/drivers/media/i2c
+  https://github.com/will127534/imx585-v4l2-driver/blob/70bdb26caf83401d033b7661d1f9cb17992ca73c/imx585.c
+  DM-ORIN NX V2.X carrier manual V1.0, section 13, and the pinout drawing of
+  the module (Jetson Orin-IMX585-V2.0)
+
+Optional Argus calibration, generated on the target and kept outside Git:
+  NVIDIA Jetson Customer IQ Migration Tools for JetPack 7.2.1
+  https://developer.download.nvidia.com/embedded/L4T/r39_Release_v2.1/Jetson_customer_iq_migration_tools_r39.2.1_JP_7.2.1_GA.zip
+  FRAMOS reference override file, specifically for a different camera module
+  with the IMX585 sensor and IRC650 filter
+  https://github.com/framosimaging/framos-jetson-drivers/blob/030d2584ef4c642446ba38f5b114a6e9817fd2f2/isp/IMX585_IRC650.isp
+  Third-party tools, templates and tuning data are subject to their own terms.

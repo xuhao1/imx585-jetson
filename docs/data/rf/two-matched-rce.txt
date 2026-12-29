@@ -1,0 +1,42 @@
+[RCE] MIPI clock rate: 1188000 kHz
+[RCE] Physical rate: 2376000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE] MIPI clock rate: 1039500 kHz
+[RCE] Physical rate: 2079000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE] MIPI clock rate: 720000 kHz
+[RCE] Physical rate: 1440000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE] MIPI clock rate: 594000 kHz
+[RCE] Physical rate: 1188000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE] MIPI clock rate: 360000 kHz
+[RCE] Physical rate: 720000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE] MIPI clock rate: 297000 kHz
+[RCE] Physical rate: 594000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE] MIPI clock rate: 891000 kHz
+[RCE] Physical rate: 1782000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE] MIPI clock rate: 720000 kHz
+[RCE] Physical rate: 1440000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE] MIPI clock rate: 445500 kHz
+[RCE] Physical rate: 891000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE] MIPI clock rate: 360000 kHz
+[RCE] Physical rate: 720000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE] MIPI clock rate: 1188000 kHz
+[RCE] Physical rate: 2376000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE] MIPI clock rate: 1039500 kHz
+[RCE] Physical rate: 2079000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE] MIPI clock rate: 720000 kHz
+[RCE] Physical rate: 1440000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE] MIPI clock rate: 594000 kHz
+[RCE] Physical rate: 1188000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured

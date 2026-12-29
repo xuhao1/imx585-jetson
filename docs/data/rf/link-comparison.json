@@ -1,0 +1,366 @@
+[
+  {
+    "width": 3856,
+    "height": 2180,
+    "bits": 12,
+    "mbps": 1782,
+    "dphy_clock_mhz": 891.0,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 25000000,
+    "hmax": 1320,
+    "min_vmax": 2250,
+    "channel_6": {
+      "buffers": 152,
+      "error_buffers": 146,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 152,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  },
+  {
+    "width": 3856,
+    "height": 2180,
+    "bits": 12,
+    "mbps": 1440,
+    "dphy_clock_mhz": 720.0,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 25000000,
+    "hmax": 1320,
+    "min_vmax": 2250,
+    "channel_6": {
+      "buffers": 152,
+      "error_buffers": 148,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 152,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  },
+  {
+    "width": 3856,
+    "height": 2180,
+    "bits": 12,
+    "mbps": 891,
+    "dphy_clock_mhz": 445.5,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 25000000,
+    "hmax": 1320,
+    "min_vmax": 2250,
+    "channel_6": {
+      "buffers": 152,
+      "error_buffers": 146,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 152,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  },
+  {
+    "width": 3856,
+    "height": 2180,
+    "bits": 12,
+    "mbps": 720,
+    "dphy_clock_mhz": 360.0,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 25000000,
+    "hmax": 1320,
+    "min_vmax": 2250,
+    "channel_6": {
+      "buffers": 152,
+      "error_buffers": 147,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 152,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  },
+  {
+    "width": 3856,
+    "height": 2180,
+    "bits": 10,
+    "mbps": 2376,
+    "dphy_clock_mhz": 1188.0,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 25000000,
+    "hmax": 1320,
+    "min_vmax": 2250,
+    "channel_6": {
+      "buffers": 152,
+      "error_buffers": 151,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 152,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  },
+  {
+    "width": 3856,
+    "height": 2180,
+    "bits": 10,
+    "mbps": 2079,
+    "dphy_clock_mhz": 1039.5,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 25000000,
+    "hmax": 1320,
+    "min_vmax": 2250,
+    "channel_6": {
+      "buffers": 152,
+      "error_buffers": 150,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 152,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  },
+  {
+    "width": 3856,
+    "height": 2180,
+    "bits": 10,
+    "mbps": 1440,
+    "dphy_clock_mhz": 720.0,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 25000000,
+    "hmax": 1320,
+    "min_vmax": 2250,
+    "channel_6": {
+      "buffers": 152,
+      "error_buffers": 148,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 152,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  },
+  {
+    "width": 3856,
+    "height": 2180,
+    "bits": 10,
+    "mbps": 1188,
+    "dphy_clock_mhz": 594.0,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 25000000,
+    "hmax": 1320,
+    "min_vmax": 2250,
+    "channel_6": {
+      "buffers": 152,
+      "error_buffers": 150,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 152,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  },
+  {
+    "width": 3856,
+    "height": 2180,
+    "bits": 10,
+    "mbps": 720,
+    "dphy_clock_mhz": 360.0,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 25000000,
+    "hmax": 1320,
+    "min_vmax": 2250,
+    "channel_6": {
+      "buffers": 152,
+      "error_buffers": 149,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 152,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  },
+  {
+    "width": 3856,
+    "height": 2180,
+    "bits": 10,
+    "mbps": 594,
+    "dphy_clock_mhz": 297.0,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 25000000,
+    "hmax": 1320,
+    "min_vmax": 2250,
+    "channel_6": {
+      "buffers": 152,
+      "error_buffers": 151,
+      "sequence_gaps": 0,
+      "large_intervals": 1,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 152,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "bits": 10,
+    "mbps": 2376,
+    "dphy_clock_mhz": 1188.0,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 97826086,
+    "hmax": 660,
+    "min_vmax": 1150,
+    "channel_6": {
+      "buffers": 590,
+      "error_buffers": 330,
+      "sequence_gaps": 0,
+      "large_intervals": 1,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 590,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "bits": 10,
+    "mbps": 2079,
+    "dphy_clock_mhz": 1039.5,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 97826086,
+    "hmax": 660,
+    "min_vmax": 1150,
+    "channel_6": {
+      "buffers": 590,
+      "error_buffers": 384,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 590,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "bits": 10,
+    "mbps": 1440,
+    "dphy_clock_mhz": 720.0,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 97826086,
+    "hmax": 660,
+    "min_vmax": 1150,
+    "channel_6": {
+      "buffers": 590,
+      "error_buffers": 301,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 590,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "bits": 10,
+    "mbps": 1188,
+    "dphy_clock_mhz": 594.0,
+    "exposure_us": 10000,
+    "gain_tenths_db": 330,
+    "target_microfps": 97826086,
+    "hmax": 660,
+    "min_vmax": 1150,
+    "channel_6": {
+      "buffers": 590,
+      "error_buffers": 335,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    },
+    "channel_149": {
+      "buffers": 590,
+      "error_buffers": 0,
+      "sequence_gaps": 0,
+      "large_intervals": 0,
+      "wrong_size": 0
+    }
+  }
+]

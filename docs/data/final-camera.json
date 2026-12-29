@@ -1,0 +1,33 @@
+{
+  "mode": {
+    "mode": 0,
+    "width": 3840,
+    "height": 2160,
+    "bits": 10,
+    "mbps": 2376,
+    "hmax": 366,
+    "kind": "roi",
+    "rate": 90972579,
+    "min_vmax": 2230,
+    "x": 8,
+    "y": 8
+  },
+  "input": "final-camera.raw",
+  "row_strength": 0.0,
+  "exposure_us": 30000,
+  "gain_tenths_db": 279,
+  "target_fps": 30,
+  "earlier_buffer_error": false,
+  "wb_rgb": [
+    1.34344373752495,
+    1.0,
+    2.7877197433103036
+  ],
+  "row_dn_rggb": [
+    0.9278435667107141,
+    0.934799651176346,
+    0.9277305288630079,
+    0.9001627810142142
+  ],
+  "clipped_fraction": 0.0
+}

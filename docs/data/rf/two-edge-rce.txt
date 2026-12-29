@@ -1,0 +1,42 @@
+[RCE] Physical rate: 2376000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6
+[RCE] Physical rate: 2376000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6
+[RCE] Physical rate: 2376000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6
+[RCE] Physical rate: 2376000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6
+[RCE] Physical rate: 2376000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6
+[RCE] Physical rate: 2376000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6
+[RCE] Physical rate: 2376000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6
+[RCE] Physical rate: 2376000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6
+[RCE] Physical rate: 2376000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6
+[RCE] Physical rate: 2376000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6
+[RCE] Physical rate: 1782000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6
+[RCE] Physical rate: 1782000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6
+[RCE] Physical rate: 1782000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6
+[RCE] Physical rate: 1782000 Kbps
+[RCE] T_HS settle: autoconfigured, T_CLK settle: autoconfigured
+[RCE]   AFE_HFGAIN_IO0_A=6

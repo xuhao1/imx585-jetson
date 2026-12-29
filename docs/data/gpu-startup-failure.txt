@@ -1,0 +1,22 @@
+[    9.911181] imx585 9-001a: tegracam sensor driver:imx585_v2.0.6
+[    9.936178] imx585 9-001a: IMX585 CIS1 24 MHz, 4 lanes, 14 modes
+[   13.086852] nvgpu: 17000000.gpu       ga10b_load_riscv_acr_ucodes:454  [ERR]  acr-gsp.data.encrypt.bin.prod ucode get fail for ga10b
+[   13.099970] nvgpu: 17000000.gpu nvgpu_acr_bootstrap_hs_ucode_riscv:481  [ERR]  RISCV ucode loading failed
+[   13.109722] nvgpu: 17000000.gpu            ga10b_bootstrap_hs_acr:53   [ERR]  ACR bootstrap failed
+[   13.118188] nvgpu: 17000000.gpu        nvgpu_acr_bootstrap_hs_acr:164  [ERR]  ACR bootstrap failed
+[   13.126487] nvgpu: 17000000.gpu       nvgpu_acr_construct_execute:187  [ERR]  Bootstrap HS ACR failed
+[   13.136031] nvgpu: 17000000.gpu            nvgpu_finalize_poweron:1287 [ERR]  Failed initialization for: g->ops.acr.acr_construct_execute
+[   13.392947] nvgpu: 17000000.gpu ga10b_acr_patch_wpr_info_to_ucode:215  [ERR]  invalid mem acr_falcon2_sysmem_desc
+[   13.393322] nvgpu: 17000000.gpu nvgpu_acr_bootstrap_hs_ucode_riscv:475  [ERR]  RISCV ucode patch wpr info failed
+[   13.393636] nvgpu: 17000000.gpu            ga10b_bootstrap_hs_acr:53   [ERR]  ACR bootstrap failed
+[   13.393909] nvgpu: 17000000.gpu        nvgpu_acr_bootstrap_hs_acr:164  [ERR]  ACR bootstrap failed
+[   13.394196] nvgpu: 17000000.gpu       nvgpu_acr_construct_execute:187  [ERR]  Bootstrap HS ACR failed
+[   13.394494] nvgpu: 17000000.gpu            nvgpu_finalize_poweron:1287 [ERR]  Failed initialization for: g->ops.acr.acr_construct_execute
+[   15.312950] nvgpu: 17000000.gpu                 gk20a_power_write:98   [ERR]  power_node_write failed at busy
+[   15.345718] nvgpu: 17000000.gpu ga10b_acr_patch_wpr_info_to_ucode:215  [ERR]  invalid mem acr_falcon2_sysmem_desc
+[   15.346065] nvgpu: 17000000.gpu nvgpu_acr_bootstrap_hs_ucode_riscv:475  [ERR]  RISCV ucode patch wpr info failed
+[   15.346368] nvgpu: 17000000.gpu            ga10b_bootstrap_hs_acr:53   [ERR]  ACR bootstrap failed
+[   15.346634] nvgpu: 17000000.gpu        nvgpu_acr_bootstrap_hs_acr:164  [ERR]  ACR bootstrap failed
+libnvrm_gpu.so: NvRmGpuLibOpen failed, error=4
+SCF: Error 0x00000006: Unable to initialize EGL (in src/services/gl/GLService.cpp, function initialize(), line 144)
+SCF: Error 0x00000006: Unable to initialize EGL (in src/services/gl/GLService.cpp, function initialize(), line 144)

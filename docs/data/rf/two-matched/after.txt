@@ -1,0 +1,11 @@
+2026-12-30T00:31:56,501480018+08:00
+	channel 6 (2437 MHz), width: 20 MHz, center1: 2437 MHz
+	txpower 6.00 dBm
+	freq: 2437.0
+	signal: -47 dBm
+	rx bitrate: 130.0 MBit/s MCS 15
+	tx bitrate: 144.4 MBit/s MCS 15 short GI
+rx_bytes 29443365
+tx_bytes 1388016654
+rx_packets 71818
+tx_packets 766196

@@ -1,0 +1,239 @@
+[
+  {
+    "test": "pattern2-mode0",
+    "expected": 1023,
+    "pixels": 8294400,
+    "min": 1023,
+    "max": 1023,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern2-mode1",
+    "expected": 1023,
+    "pixels": 8406080,
+    "min": 1023,
+    "max": 1023,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern2-mode2",
+    "expected": 4095,
+    "pixels": 8406080,
+    "min": 4095,
+    "max": 4095,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern2-mode3",
+    "expected": 4095,
+    "pixels": 2101520,
+    "min": 4095,
+    "max": 4095,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern2-mode4",
+    "expected": 1023,
+    "pixels": 2073600,
+    "min": 1023,
+    "max": 1023,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern2-mode5",
+    "expected": 1023,
+    "pixels": 921600,
+    "min": 1023,
+    "max": 1023,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern2-mode6",
+    "expected": 1023,
+    "pixels": 307200,
+    "min": 1023,
+    "max": 1023,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern2-mode7",
+    "expected": 1023,
+    "pixels": 76800,
+    "min": 1023,
+    "max": 1023,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern2-mode8",
+    "expected": 1023,
+    "pixels": 8406080,
+    "min": 1023,
+    "max": 1023,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern2-mode9",
+    "expected": 4095,
+    "pixels": 8406080,
+    "min": 4095,
+    "max": 4095,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern2-mode10",
+    "expected": 1023,
+    "pixels": 8294400,
+    "min": 1023,
+    "max": 1023,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern2-mode11",
+    "expected": 4095,
+    "pixels": 8294400,
+    "min": 4095,
+    "max": 4095,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern2-mode12",
+    "expected": 1023,
+    "pixels": 2073600,
+    "min": 1023,
+    "max": 1023,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern2-mode13",
+    "expected": 1023,
+    "pixels": 8406080,
+    "min": 1023,
+    "max": 1023,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern1-mode0",
+    "expected": 0,
+    "pixels": 8294400,
+    "min": 0,
+    "max": 0,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern1-mode1",
+    "expected": 0,
+    "pixels": 8406080,
+    "min": 0,
+    "max": 0,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern1-mode2",
+    "expected": 0,
+    "pixels": 8406080,
+    "min": 0,
+    "max": 0,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern1-mode3",
+    "expected": 0,
+    "pixels": 2101520,
+    "min": 0,
+    "max": 0,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "pattern1-mode7",
+    "expected": 0,
+    "pixels": 76800,
+    "min": 0,
+    "max": 0,
+    "bad_pixels": 0,
+    "passed": true
+  },
+  {
+    "test": "exposure",
+    "settings": [
+      [
+        3000,
+        279
+      ],
+      [
+        10000,
+        279
+      ],
+      [
+        30000,
+        279
+      ]
+    ],
+    "mean_dn": [
+      56.18275833129883,
+      77.26246643066406,
+      128.66403198242188
+    ],
+    "passed": true
+  },
+  {
+    "test": "gain",
+    "settings": [
+      [
+        10000,
+        255
+      ],
+      [
+        10000,
+        315
+      ],
+      [
+        10000,
+        375
+      ]
+    ],
+    "mean_dn": [
+      70.61161041259766,
+      87.5946273803711,
+      128.0601348876953
+    ],
+    "passed": true
+  },
+  {
+    "test": "row-noise",
+    "lcg_dn": 9.279204594211373,
+    "hcg_dn": 0.9276969588981689,
+    "passed": true
+  },
+  {
+    "test": "live-30-60-30",
+    "measured_fps": [
+      30.00120004800192,
+      59.98440405494571,
+      30.00120004800192
+    ],
+    "count": 192,
+    "passed": true
+  },
+  {
+    "test": "idle-reopen",
+    "passed": true
+  }
+]

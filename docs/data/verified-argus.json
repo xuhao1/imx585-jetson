@@ -1,0 +1,18 @@
+[
+  {
+    "mode": 0,
+    "fast": false,
+    "requested_fps": 60,
+    "count": 1812,
+    "expected": 1812,
+    "pts_fps": 60.0584,
+    "downstream_fps": 60.0373,
+    "gaps": 0,
+    "steady_gaps": 0,
+    "corrupted": 0,
+    "max_ms": 19.338553,
+    "median_ms": 16.724316,
+    "error": "",
+    "passed": true
+  }
+]

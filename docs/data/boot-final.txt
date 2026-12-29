@@ -1,0 +1,61 @@
+2026-12-30T00:07:36+08:00
+6.8.12-1021-tegra
+# R39 (release), REVISION: 2.1, GCID: 46758480, BOARD: generic, EABI: aarch64, DATE: Fri Aug  7 05:54:22 AM UTC 2026
+active
+NVCAMERA_NITO_PATH=/var/nvidia/nvcam/settings/wanshi_rear_IMX585.nito
+/lib/modules/6.8.12-1021-tegra/updates/dm-orin/nv_imx585.ko
+[    8.403241] imx585 9-001a: tegracam sensor driver:imx585_v2.0.6
+[    8.426302] tegra-camrtc-capture-vi tegra-capture-vi: subdev imx585 9-001a bound
+[    8.426308] imx585 9-001a: IMX585 CIS1 24 MHz, 4 lanes, 14 modes
+[    8.907813] imx585 9-001a: VI pitch alignment set to 64 bytes
+Media controller API version 6.8.12
+
+Media device information
+------------------------
+driver          tegra-camrtc-ca
+model           NVIDIA Tegra Video Input Device
+serial
+bus info        platform:tegra-capture-vi
+hw revision     0x3
+driver version  6.8.12
+
+Device topology
+- entity 1: imx585 9-001a (1 pad, 1 link, 0 routes)
+            type V4L2 subdev subtype Sensor flags 0
+            device node name /dev/v4l-subdev0
+	pad0: Source
+		[stream:0 fmt:SRGGB10_1X10/3840x2160@1/90 field:none colorspace:srgb]
+		-> "13e00000.host1x:nvcsi@15a00000-":0 [ENABLED]
+
+- entity 3: 13e00000.host1x:nvcsi@15a00000- (2 pads, 2 links, 0 routes)
+            type V4L2 subdev subtype Unknown flags 0
+            device node name /dev/v4l-subdev1
+	pad0: Sink
+		<- "imx585 9-001a":0 [ENABLED]
+	pad1: Source
+		-> "vi-output, imx585 9-001a":0 [ENABLED]
+
+- entity 6: vi-output, imx585 9-001a (1 pad, 1 link)
+            type Node subtype V4L flags 0
+            device node name /dev/video0
+	pad0: Sink
+		<- "13e00000.host1x:nvcsi@15a00000-":1 [ENABLED]
+
+nvargus_nvraw version 1.17.0
+Number of supported sensor entries 14
+Entry  Source Mode      Uniquename             Resolution   FR  BitDepth  Mode
+Index  Index  Index                                             CSI Dyn   Type
+  0      0      0          wanshi_rear_IMX585   3840x2160   90  10  10    Bayer
+  1      0      1          wanshi_rear_IMX585   3856x2180   90  10  10    Bayer
+  2      0      2          wanshi_rear_IMX585   3856x2180   59  12  12    Bayer
+  3      0      3          wanshi_rear_IMX585   1928x1090   59  12  12    Bayer
+  4      0      4          wanshi_rear_IMX585   1920x1080  176  10  10    Bayer
+  5      0      5          wanshi_rear_IMX585   1280x 720  256  10  10    Bayer
+  6      0      6          wanshi_rear_IMX585    640x 480  368  10  10    Bayer
+  7      0      7          wanshi_rear_IMX585    320x 240  654  10  10    Bayer
+  8      0      8          wanshi_rear_IMX585   3856x2180   59  10  10    Bayer
+  9      0      9          wanshi_rear_IMX585   3856x2180   50  12  12    Bayer
+ 10      0     10          wanshi_rear_IMX585   3840x2160   60  10  10    Bayer
+ 11      0     11          wanshi_rear_IMX585   3840x2160   60  12  12    Bayer
+ 12      0     12          wanshi_rear_IMX585   1920x1080  117  10  10    Bayer
+ 13      0     13          wanshi_rear_IMX585   3856x2180   29  10  10    Bayer
